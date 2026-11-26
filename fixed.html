@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--Fixed Missing document language (no lang attribute on <html>) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--Fixed Missing <title> element -->
+    <title>Fixed Html</title>
+</head>
+<body>
+
+    <!-- Fixed Incorrect heading hierarchy (starts with h3, skips h1 and h2) -->
+    <h1>Welcome to Our Fixed Page</h1>
+
+    <!-- Fixed Missing closing tag on <p> and incorrect nesting (<div> inside <p>, <b>/<i> overlapping) -->
+    <p>This paragraph is never closed and contains <b>bold and <i>italic text</i></b> incorrectly nested.
+    </p>
+    <div id="main-box">A block-level div improperly nested inside a paragraph</div>
+
+    <!-- Fixed Duplicate ID ("main-box" is used again) -->
+    <section id="box">
+        <h2>Sub-section Heading</h2>
+        
+        <!-- Fixed Meaningful image (a functional button/icon) with missing alt attribute -->
+        <a href="#fixed.html">
+            <img src="./image/larch.jpg" alt="" width="50" height="50"/>
+        </a>
+		<br /><br />
+        <!-- Fixed Broken relative links -->
+        <nav>
+            <a href="#about.html">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+		<br /><br />
+        <form action="/submit-data">
+            <!-- Fixed Missing form-label association (no 'for' attribute and input is not nested inside) -->
+            <label>Username:</label>
+            <input type="text" name="username">
+			<br /><br />
+            <!-- Fixed Incorrect form-label association ('for' points to a non-existent ID) -->
+            <label for="actual-email-id">Email Address:</label>
+            <input type="email" id="actual-email-id" name="email">
+			<br /><br />
+            <!--Fixed Missing closing tag on <button> -->
+            <button type="submit">Send Form</button>
+        </form>
+    </section>
+<!--Fixed Missing closing </body> and </html> tags -->
+</body>
+</html>

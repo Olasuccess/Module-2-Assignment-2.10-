@@ -1,0 +1,84 @@
+Assignment 2.10 - Break It, Fix It and Validate It
+Diagnose malformed HTML manually, use the W3C checker, resolve relevant errors, and document the debugging process.
+
+Create or obtain an intentionally malformed HTML document containing at least:
+- Missing closing tags.
+- Incorrect nesting.
+- Duplicate IDs.
+- A meaningful image with missing alt text.
+- Broken relative links.
+- Incorrect or missing form-label associations.
+- Incorrect heading hierarchy.
+- Missing document language.
+- Missing title.
+
+Keep an unchanged copy named broken.html. Create a corrected copy named fixed.html.
+
+Process:
+1. Inspect broken.html manually and list every problem you can find.
+2. Run the complete document through the W3C Nu HTML Checker.
+3. Save a screenshot of the initial errors and warnings.
+4. Fix the relevant problems in fixed.html.
+5. Validate fixed.html again.
+6. Save a screenshot showing the final validation result.
+7. Create a table containing each problem, its location, the fix, and why the fix matters.
+
+Submit broken.html, fixed.html, both validation screenshots, the problem/fix table, and a working public project link.
+
+This is a compulsory competency gate. Both the before-and-after files and final successful validation evidence are required; a page rendering in a browser is not proof of valid HTML
+
+
+
+
+Here is a complete package for your assignment, including the intentionally malformed broken.html, the fully compliant fixed.html, a manual audit checklist, the comprehensive documentation table, and step-by-step instructions to generate your screenshots and public link.
+
+1. broken.html (Intentionally Malformed)
+
+Save this exact code as broken.html without making any changes to it.
+html
+
+Use code with caution.
+
+2. Manual Inspection Findings (broken.html)
+
+Before running the validator, a manual line-by-line audit reveals 10 distinct issues:
+1. Line 2: <html> tag lacks a lang attribute.
+2. Line 5: <head> is missing a required <title> element.
+3. Line 10: Heading hierarchy starts at <h3> instead of <h1>.
+4. Line 11: id="main-header" is duplicated (already used on <header> on Line 8).
+5. Line 14: Relative link pages/about-us.htm points to a non-existent/misspelled path, and its <li> tag is unclosed.
+6. Line 15: Relative link ../missing-folder/events.html traverses out of the root directory to a broken path.
+7. Lines 22–23: Improperly nested tags (<div><p>...</div></p>).
+8. Line 26: Meaningful <img> element is missing an alt attribute.
+9. Lines 32–37: First <label> is unassociated with its <input>; second <label for="email-address"> points to a non-existent ID (user-email).
+10. Line 40: <button> element is missing its closing </button> tag.
+
+
+4. Problem & Fix Documentation Table
+Problem	Location (broken.html)	The Fix (fixed.html)	Why the Fix Matters
+Missing document language	Line 2: <html>	Added lang="en" to the <html> opening tag.	Screen readers use this attribute to select the correct pronunciation rules, and browsers use it for translation prompts.
+Missing <title>	Lines 3–6: <head>	Added <title>Eko Tech Hub | Developer Community</title>.	Required by the HTML specification; displays the page name in browser tabs, bookmarks, and search engine results.
+Incorrect heading hierarchy	Line 10: <h3>Welcome...</h3>	Changed <h3> to <h1> so it precedes <h2> on line 29.	Screen reader users navigate pages by jumping between headings; skipping levels disrupts the document outline.
+Duplicate ID	Line 11: <nav id="main-header">	Renamed the <nav> ID to id="primary-nav".	IDs must be unique per page; duplicates break CSS styling, JavaScript getElementById() calls, and ARIA references.
+Missing closing <li> tag	Line 14: <li><a href="...">About</a>	Added the closing </li> tag at the end of line 13.	While browsers auto-close <li> tags, explicit closing tags prevent unpredictable DOM tree parsing and layout bugs.
+Broken relative links	Lines 14–15: href="pages/about-us.htm" & href="../missing-folder/events.html"	Updated paths to valid root-relative files (about.html and events.html).	Prevents 404 Not Found errors, keeping users on your site and preserving search engine crawlability.
+Incorrect tag nesting	Lines 22–23: <div><p>...</div></p>	Closed </p> before closing </div> (<div><p>...</p></div>).	Overlapping tags violate HTML syntax rules and cause browsers to construct broken, unpredictable DOM structures.
+Missing alt text on meaningful image	Line 26: <img src="images/hackathon-winners.jpg">	Added a descriptive alt attribute explaining the image content.	Provides essential context to blind and low-vision users via screen readers and displays fallback text if the image fails to load.
+Missing & mismatched form labels	Lines 32–37: <label>Full Name</label> & <label for="email-address">	Added for="user-name" to the first label and corrected the second to for="user-email".	Programmatically binds labels to inputs so screen readers announce what to type, and expands the clickable hit area for mouse/touch users.
+Missing closing </button> tag	Line 40: <button type="submit">Register Now	Added the closing </button> tag.	Without a closing tag, subsequent HTML elements can be swallowed inside the button, breaking form submission and layout.
+
+
+5. Steps to Complete Your Submission
+
+1. Generate Validation Screenshots:
+	• Go to the W3C Nu Html Checker.
+	• Change the Check by dropdown to Text Input (or File Upload).
+	• Paste/upload broken.html, click Check, and take a screenshot showing the errors and warnings.
+	• Repeat the process with fixed.html and take a screenshot showing the green "Document checking completed. No errors or warnings to show." banner.
+(Note: The W3C Nu Checker validates HTML syntax and ARIA/accessibility attributes, though it does not check if local relative file paths exist on your server—your manual inspection covers that requirement).
+2. Host a Public Project Link:
+	• Create a public repository on GitHub containing broken.html, fixed.html, your two screenshots, and placeholder files (about.html, events.html, and an image at images/hackathon-winners.jpg).
+	• Enable GitHub Pages in your repository settings (Settings > Pages > Deploy from branch: main) to get a live, working public URL.
+Would you like me to generate:
+• Simple placeholder HTML code for about.html and events.html so your live public links work without 404 errors?
+• A formatted README.md file containing the problem/fix table and embedded screenshot placeholders ready for your GitHub repository?
